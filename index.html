@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>X 每日情报年鉴</title>
+<style>
+/* Hallmark · v2.0.0 · theme: almanac · mode: redesign:full · scope: app */
+/* Critique: Ruled editorial ledger on cool slate stock (hue 245) with pale sheet and single deep magenta signal (hue 350); zero shadows, zero pills, tabular mono numerals. */
+  :root {
+    --color-paper: oklch(88% 0.011 245);
+    --color-paper-2: oklch(84.5% 0.012 245);
+    --color-sheet: oklch(96.5% 0.005 245);
+    --color-well: oklch(93% 0.007 245);
+    --color-ink: oklch(16% 0.020 245);
+    --color-ink-2: oklch(24% 0.018 245);
+    --color-muted: oklch(42% 0.016 245);
+    --color-rule: oklch(80% 0.010 240);
+    --color-rule-2: oklch(34% 0.018 240);
+    --color-accent: oklch(45% 0.180 350);
+    --color-accent-2: oklch(37% 0.160 350);
+    --color-accent-ink: oklch(97% 0.006 245);
+    --color-accent-tint: oklch(94.5% 0.018 350);
+    --color-focus: oklch(46% 0.190 350);
+    --color-ok: oklch(38% 0.110 155);
+    --color-warn: oklch(44% 0.120 65);
+    --color-warn-bg: oklch(95% 0.016 75);
+    --color-danger: oklch(46% 0.175 25);
+    --color-danger-bg: oklch(95% 0.018 25);
+    --color-toast-bg: oklch(16% 0.020 245);
+    --color-toast-fg: oklch(96% 0.005 245);
+    --font-display: "Hanken Grotesk", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Serif SC", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, monospace;
+    --radius-card: 0px;
+    --radius-ctrl: 2px;
+    --rule-hair: 1px;
+    --rule-bar: 2px;
+    --tracking-display: -0.02em;
+  }
+  [data-theme="dark"] {
+    --color-paper: oklch(16% 0.016 245);
+    --color-paper-2: oklch(13% 0.016 245);
+    --color-sheet: oklch(20% 0.018 245);
+    --color-well: oklch(23.5% 0.018 245);
+    --color-ink: oklch(93% 0.008 245);
+    --color-ink-2: oklch(86% 0.010 245);
+    --color-muted: oklch(68% 0.012 245);
+    --color-rule: oklch(31% 0.016 245);
+    --color-rule-2: oklch(72% 0.012 245);
+    --color-accent: oklch(68% 0.165 350);
+    --color-accent-2: oklch(74% 0.160 350);
+    --color-accent-ink: oklch(15% 0.016 245);
+    --color-accent-tint: oklch(25% 0.032 350);
+    --color-focus: oklch(72% 0.175 350);
+    --color-ok: oklch(72% 0.120 155);
+    --color-warn: oklch(76% 0.120 75);
+    --color-warn-bg: oklch(25% 0.025 75);
+    --color-danger: oklch(70% 0.165 25);
+    --color-danger-bg: oklch(25% 0.030 25);
+    --color-toast-bg: oklch(93% 0.008 245);
+    --color-toast-fg: oklch(16% 0.020 245);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.12s ease, color 0.12s ease;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .kpi:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .masthead {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .masthead-left {
+    min-width: 0;
+  }
+  .masthead-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .meta-note {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  select, input[type="search"] {
+    background: var(--color-sheet);
+    color: var(--color-ink);
+    border: var(--rule-hair) solid var(--color-muted);
+    border-radius: var(--radius-ctrl);
+    padding: 6px 10px;
+    font-family: var(--font-body);
+    font-size: 13px;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--color-ink);
+    border: var(--rule-hair) solid var(--color-ink);
+    border-radius: var(--radius-ctrl);
+    padding: 6px 12px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+  .btn-outline:hover {
+    background: var(--color-well);
+  }
+  .index-well {
+    background: var(--color-paper-2);
+    border-top: var(--rule-bar) solid var(--color-rule-2);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .kpi-grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+  .kpi {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 12px 10px;
+    border-right: var(--rule-hair) solid var(--color-rule);
+    border-bottom: var(--rule-bar) solid transparent;
+    cursor: pointer;
+    background: transparent;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .kpi:last-child { border-right: none; }
+  .kpi:hover { background: var(--color-well); }
+  .kpi.active {
+    background: var(--color-sheet);
+    border-bottom-color: var(--color-accent);
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .kpi.active .kpi-label {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--color-ink);
+  }
+  .kpi.active .kpi-val {
+    color: var(--color-accent);
+  }
+  .page-wrap {
+    max-width: 1180px;
+    margin: 20px auto 56px;
+    padding: 0 24px;
+  }
+  .sheet {
+    background: var(--color-sheet);
+    border-top: var(--rule-bar) solid var(--color-ink);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    padding: 18px 28px 32px;
+  }
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .tabs {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .tab {
+    border: none;
+    border-bottom: var(--rule-bar) solid transparent;
+    background: transparent;
+    color: var(--color-muted);
+    padding: 6px 2px 8px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.12s ease, border-color 0.12s ease;
+  }
+  .tab:hover { color: var(--color-ink); }
+  .tab.active {
+    color: var(--color-ink);
+    font-weight: 600;
+    border-bottom-color: var(--color-accent);
+  }
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .filters input[type="search"] {
+    flex: 1 1 260px;
+    min-width: 180px;
+  }
+  .check-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-ink-2);
+    padding: 5px 10px;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-ctrl);
+    background: var(--color-well);
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-head {
+    margin: 24px 0 0;
+    padding-bottom: 8px;
+    border-bottom: var(--rule-bar) solid var(--color-rule-2);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
+  }
+  .section-sub {
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+  .trends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .trend-col {
+    padding: 14px 16px 14px 0;
+    border-right: var(--rule-hair) solid var(--color-rule);
+  }
+  .trend-col:not(:first-child) {
+    padding-left: 16px;
+  }
+  .trend-col:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+  .trend-topic {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: 5px;
+  }
+  .trend-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    color: var(--color-ink-2);
+  }
+  .trend-sources {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .trend-src-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+    margin-left: 3px;
+  }
+  .ledger-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 26px;
+    padding: 20px 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+    transition: opacity 0.15s ease;
+  }
+  .ledger-row:first-child {
+    border-top: none;
+  }
+  .ledger-row.is-read {
+    opacity: 0.56;
+  }
+  .spec-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .spec-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  }
+  .row-idx {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+  .row-kind {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .status-txt {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .status-main, .status-pass { color: var(--color-ok); }
+  .status-hint { color: var(--color-warn); }
+  .status-obs { color: var(--color-muted); }
+  .status-risk { color: var(--color-danger); }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .spec-table th {
+    text-align: left;
+    font-weight: 400;
+    color: var(--color-muted);
+    padding: 4px 6px 4px 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .spec-table td {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    padding: 4px 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .spec-table tr:first-child th, .spec-table tr:first-child td {
+    border-top: none;
+  }
+  .spec-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+  .mini-btn {
+    border: var(--rule-hair) solid var(--color-rule-2);
+    background: transparent;
+    color: var(--color-ink-2);
+    border-radius: var(--radius-ctrl);
+    padding: 3px 8px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .mini-btn:hover { background: var(--color-well); color: var(--color-ink); }
+  .mini-btn.fav-on {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  .mini-btn.read-on {
+    border-color: var(--color-ok);
+    color: var(--color-ok);
+    font-weight: 600;
+  }
+  .body-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .entry-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .entry-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: var(--tracking-display);
+    overflow-wrap: break-word;
+    min-width: 0;
+    flex: 1 1 260px;
+  }
+  .entry-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--color-accent);
+    border: var(--rule-hair) solid var(--color-accent);
+    color: var(--color-accent-ink);
+    border-radius: var(--radius-ctrl);
+    padding: 5px 12px;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.12s ease;
+  }
+  .btn-primary:hover { background: var(--color-accent-2); }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    border: var(--rule-hair) solid var(--color-ink);
+    color: var(--color-ink);
+    border-radius: var(--radius-ctrl);
+    padding: 5px 11px;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.12s ease;
+  }
+  .btn-secondary:hover { background: var(--color-well); }
+  .btn-fav {
+    background: var(--color-well);
+    border: var(--rule-hair) solid var(--color-rule-2);
+    color: var(--color-ink);
+    border-radius: var(--radius-ctrl);
+    padding: 5px 12px;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .btn-fav:hover { background: var(--color-paper-2); border-color: var(--color-ink); }
+  .btn-fav.fav-on {
+    background: var(--color-accent-tint);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .extra-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    row-gap: 7px;
+    column-gap: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .dim-key {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-muted);
+    padding-top: 2px;
+  }
+  .dim-val {
+    color: var(--color-ink-2);
+    min-width: 0;
+  }
+  .dim-use {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    column-gap: 14px;
+    background: var(--color-accent-tint);
+    border-left: var(--rule-bar) solid var(--color-accent);
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .dim-use-key {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-accent);
+    padding-top: 2px;
+  }
+  .entry-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--color-ink-2);
+  }
+  .note-foot {
+    font-size: 12.5px;
+    line-height: 1.5;
+    padding: 6px 10px;
+    border-left: var(--rule-bar) solid var(--color-warn);
+    background: var(--color-warn-bg);
+    color: var(--color-warn);
+  }
+  .note-foot.is-risk {
+    border-left-color: var(--color-danger);
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+  }
+  .empty {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 14px;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-toast-bg);
+    color: var(--color-toast-fg);
+    padding: 8px 16px;
+    border-radius: var(--radius-ctrl);
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 820px) {
+    .masthead, .kpi-grid, .page-wrap { padding-left: 14px; padding-right: 14px; }
+    .sheet { padding: 14px 16px 24px; }
+    .ledger-row { grid-template-columns: 1fr; gap: 14px; }
+    .body-col { order: 1; }
+    .spec-col { order: 2; padding-top: 10px; border-top: var(--rule-hair) dashed var(--color-rule); }
+    .trend-col { border-right: none; border-bottom: var(--rule-hair) solid var(--color-rule); padding: 12px 0; }
+    .trend-col:not(:first-child) { padding-left: 0; }
+    .trend-col:last-child { border-bottom: none; }
+    .dim-grid, .dim-use { grid-template-columns: 1fr; row-gap: 3px; }
+  }
+  @media (max-width: 640px) {
+    .kpi-grid {
+      display: flex;
+      overflow-x: auto;
+      padding: 0 10px;
+    }
+    .kpi {
+      flex: 0 0 auto;
+      min-width: 108px;
+      padding: 9px 10px;
+    }
+    .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 14px;
+    }
+    .tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 8px 2px 10px;
+    }
+    .btn-fav, .btn-primary, .btn-secondary, .mini-btn, .btn-outline {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    select, input[type="search"], .check-inline {
+      min-height: 36px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-left">
+    <h1 class="masthead-title">X 每日情报年鉴</h1>
+    <div class="meta-note" id="metaNote">等待加载归档数据</div>
+  </div>
+  <div class="top-actions">
+    <select id="dateSelect" aria-label="选择日期"></select>
+    <button class="btn-outline" id="themeBtn" type="button">切换深色</button>
+  </div>
+</header>
+
+<div class="index-well">
+  <section class="kpi-grid" id="kpiGrid" aria-label="分类统计索引"></section>
+</div>
+
+<main class="page-wrap">
+  <div class="sheet">
+    <noscript>
+      <div class="note-foot">本看板需要启用浏览器脚本以渲染筛选与归档视图；原始数据位于页面底部的 archive-data JSON 块中。</div>
+    </noscript>
+
+    <section class="toolbar">
+      <div class="tabs" id="tabsBar" role="tablist" aria-label="栏目切换"></div>
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="搜索项目名、四维拆解、作者 @handle、仓库…" aria-label="搜索情报" />
+        <select id="sortSelect" aria-label="排序方式">
+          <option value="default">默认排序（分档与热度）</option>
+          <option value="stars">按 GitHub 星标降序</option>
+          <option value="likes">按 X 点赞降序</option>
+          <option value="due">按出池时间升序</option>
+        </select>
+        <label class="check-inline">
+          <input type="checkbox" id="onlyPass" />
+          <span>只看初筛达标</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="trendsSection"></section>
+    <section id="cardsSection"></section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="archive-data" type="application/json">{"2026-12-02": {"date": "2026-12-02", "updated_at": "2026-12-02 23:21", "trends": [{"topic": "gemini 4 neon & model usage", "desc_zh": "提及近期多条模型与算力动向：GPU 价格下降、Gemini Neon API 调用量上升、Anthropic 暂停 8 周（未附原始数据链接）。", "sources": [{"author": "bindureddy", "url": "https://x.com/bindureddy/status/2127571617664626723", "likes": 1116}, {"author": "CryptoCred", "url": "https://x.com/CryptoCred/status/2127530928469684423", "likes": 463}]}, {"topic": "enterprise ai agent adoption", "desc_zh": "梳理企业后台场景中 AI Agent 的 70 个用例（首条为跨账户每日现金对账自动化）。", "sources": [{"author": "mardehaym", "url": "https://x.com/mardehaym/status/2127706436084068684", "likes": 349}, {"author": "ttunguz", "url": "https://x.com/ttunguz/status/2127831311427801301", "likes": 387}]}, {"topic": "antigravity tos & harness", "desc_zh": "Antigravity 更新服务条款说明，明确允许开发者通过其他 Harness 调用原版 AGY Harness。", "sources": [{"author": "_mohansolo", "url": "https://x.com/_mohansolo/status/2127598572006744189", "likes": 16840}, {"author": "dandragona", "url": "https://x.com/dandragona/status/2127601526034268270", "likes": 231}]}], "items": [{"id": "2127458524167094280", "tier": "cooling", "category": "A", "title": "google-gemini/gemini-cli", "desc_zh": "整理面向 Gemini 4 Neon 开发的 7 个 Google 官方及 ADK 开源 SDK 仓库链接。", "what": "汇总面向 Gemini 4 Neon 开发的 7 个 Google 官方开源仓库，首条为终端 AI 工具 Gemini CLI，另含 Python/JS/Go SDK 与 ADK。", "highlights": "集中列出了 Google 官方最新的模型调用 SDK 与 Agent 开发框架（adk-python / adk-js），方便直接查文档和示例代码。", "effect": "关键避坑信息来自 README：Gemini CLI 现仅面向 Google Cloud 企业版 Code Assist，个人免费及 Google AI Pro/Ultra 均已迁至 Antigravity CLI。", "use_for": "你已经在用 Antigravity，不用去折腾装 Gemini CLI；若写 Python/Node 脚本调 Gemini API，直接看里面的 python-genai / adk-python 即可。", "author": "kaijucode", "url": "https://x.com/kaijucode/status/2127458524167094280", "likes": 484, "reposts": 78, "primary_url": "https://github.com/google-gemini/gemini-cli", "primary_label": "打开 GitHub", "extra_links": [{"label": "google-gemini/cookbook", "url": "https://github.com/google-gemini/cookbook"}, {"label": "googleapis/python-genai", "url": "https://github.com/googleapis/python-genai"}, {"label": "googleapis/js-genai", "url": "https://github.com/googleapis/js-genai"}, {"label": "googleapis/go-genai", "url": "https://github.com/googleapis/go-genai"}], "stars": 109498, "hf_likes": null, "hf_downloads": null, "license": "Apache-2.0", "pushed_at": "2026-12-02", "due_at": "12-03 04:17", "pass_precheck": false, "hints": ["作者粉丝651<1000"], "risks": [], "fails": []}, {"id": "2127596073245884853", "tier": "cooling", "category": "A", "title": "jingyaogong/minimind", "desc_zh": "开源项目 MiniMind（jingyaogong/minimind），提供约 6400 万参数语言模型从零训练的完整代码与数据，贴文称训练成本约 3 元。", "what": "从零训练超小语言模型（约 64M 参数）的开源教学项目，包含完整预训练与微调代码及数据。", "highlights": "体积仅约 GPT-3 的 1/2700，代码精简，官方称单张消费级显卡约 2 小时、成本约 3 元即可跑完全流程。", "effect": "能亲手训出一个可对话的微型语言模型，但 64M 参数能力有限，仅用于学习原理，不可当生产模型用。", "use_for": "你本机有 RTX 5060，若想结合工科学习亲手跑通大模型训练原理可上手；若只关心日常提效/变现可直接跳过。", "author": "dapeng667", "url": "https://x.com/dapeng667/status/2127596073245884853", "likes": 83, "reposts": 15, "primary_url": "https://github.com/jingyaogong/minimind", "primary_label": "打开 GitHub", "extra_links": [], "stars": 74279, "hf_likes": null, "hf_downloads": null, "license": "Apache-2.0", "pushed_at": "2026-11-26", "due_at": "12-03 04:17", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2128040860269076676", "tier": "cooling", "category": "A", "title": "nutlope/hallmark", "desc_zh": "汇总 10 个用于网页视觉设计与排版动效的 GitHub 设计 Skills，首条为 Nutlope/hallmark。", "what": "Together AI 出品的「去 AI 味」网页设计 Skill，专供 Claude Code、Codex、Cursor 等编程助手调用。", "highlights": "内置 50 套设计材质主题，先给出 3 个视觉方向再按页面目的搭建，并在真实浏览器里自动审查排版，拒绝千篇一律的紫蓝渐变模板风。", "effect": "让 AI 写出的落地页和工具前端具备更干净的排版与视觉辨识度，减少反复手动调 CSS 的时间。", "use_for": "你之后做个人项目页面、工具看板或数字产品宣传页时，直接加载给编程助手就能明显提升成品观感。", "author": "GaoShanZkk", "url": "https://x.com/GaoShanZkk/status/2128040860269076676", "likes": 698, "reposts": 77, "primary_url": "https://github.com/nutlope/hallmark", "primary_label": "打开 GitHub", "extra_links": [], "stars": 64815, "hf_likes": null, "hf_downloads": null, "license": "MIT", "pushed_at": "2026-11-11", "due_at": "12-03 18:34", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127787304614084966", "tier": "cooling", "category": "A", "title": "vercel-labs/skills", "desc_zh": "Vercel 官方开源项目 vercel-labs/skills（含 Find Skills），用于协助 AI Agent 检索并安装其他 Agent Skills。", "what": "Vercel 官方开源的 AI Agent 技能包管理器（配套 skills.sh），支持用命令行搜索和安装社区现成 Skills。", "highlights": "兼容 Claude Code、Codex、Cursor、OpenCode 等 75+ 工具，依赖 Node 22.20+，一条 npx skills 命令即可装好技能包。", "effect": "省去手动去 GitHub 找提示词、拷目录、配路径的麻烦，让 AI 助手自己按需发现并安装外部技能。", "use_for": "你本机已是 Node 24 且同时使用 Codex 与 Antigravity，想快速扩展新能力时可直接用它装现成技能。", "author": "RachidSettas", "url": "https://x.com/RachidSettas/status/2127787304614084966", "likes": 97, "reposts": 23, "primary_url": "https://github.com/vercel-labs/skills", "primary_label": "打开 GitHub", "extra_links": [], "stars": 41641, "hf_likes": null, "hf_downloads": null, "license": "MIT", "pushed_at": "2026-12-02", "due_at": "12-03 04:17", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127862827880771719", "tier": "cooling", "category": "A", "title": "browser-use/video-use", "desc_zh": "汇总 16 个 AI 视频剪辑与设计相关 GitHub 仓库，包含将原始素材剪辑成片的 video-use 项目。", "what": "Browser-Use 团队开源的「用编程 Agent 剪视频」工具，把原始视频丢进目录即可通过对话自动成片。", "highlights": "自动剪掉“呃/啊”口癖、说错重来片段和冷场停顿，覆盖口播、教程、混剪等场景，直接输出 final.mp4，无需传统时间轴菜单。", "effect": "适合把录屏或口播粗剪自动化；但仓库最近一次更新在 2026-10-08，活跃度偏低，复杂特效仍需人工精修。", "use_for": "你本机有 Node 24 与 ffmpeg，若后续为数字产品录演示视频或做口播引流，可拿它省掉枯燥的删停顿粗剪步骤。", "author": "woodxbt", "url": "https://x.com/woodxbt/status/2127862827880771719", "likes": 379, "reposts": 48, "primary_url": "https://github.com/browser-use/video-use", "primary_label": "打开 GitHub", "extra_links": [], "stars": 31848, "hf_likes": null, "hf_downloads": null, "license": "MIT", "pushed_at": "2026-10-08", "due_at": "12-03 18:34", "pass_precheck": false, "hints": ["作者粉丝849<1000", "账号年龄62天<180", "超30天无push"], "risks": [], "fails": []}, {"id": "2127464717589397954", "tier": "cooling", "category": "A", "title": "greensock/gsap", "desc_zh": "汇总 17 个面向 Claude Code 用户的动效与前端开发 GitHub 仓库，提及 GSAP 与 Motion。", "what": "老牌高性能前端 JavaScript 动画库（GSAP），现含 ScrollTrigger 等全部插件免费开放。", "highlights": "不挑前端框架，可驱动 CSS、SVG、Canvas、React、WebGL 复杂时间轴与滚动交互动效，跨浏览器表现成熟。", "effect": "让 AI 写交互网页时指定调用 GSAP，做出的动效比手写 CSS 更顺滑；但 GitHub 仓库未标标准 SPDX 协议，商用需核对官方许可条款。", "use_for": "做个人作品集、交互展示页或给工具界面加动效时可以直接让 AI 引入它；不做前端视觉开发可忽略。", "author": "Y0urDumble", "url": "https://x.com/Y0urDumble/status/2127464717589397954", "likes": 364, "reposts": 44, "primary_url": "https://github.com/greensock/gsap", "primary_label": "打开 GitHub", "extra_links": [], "stars": 31636, "hf_likes": null, "hf_downloads": null, "license": null, "pushed_at": "2026-11-04", "due_at": "12-03 04:17", "pass_precheck": false, "hints": ["无明确License"], "risks": [], "fails": []}, {"id": "2127834493067333995", "tier": "cooling", "category": "A", "title": "Amazon-FMR/Ergo", "desc_zh": "Amazon 发布开放权重模型 Ergo（1.1T 总参数/55B 激活参数，聚焦软件工程与 Agent 工作流），已上传至 HuggingFace。", "what": "亚马逊发布的开源权重 MoE 大模型，总参数 1.1T（每次推理激活 55B），主打软件工程与长程 Agent 工作流。", "highlights": "第三方 Artificial Analysis 智力指数得分 38，在美国同类开源权重模型中领先 7 分，定位兼顾复杂编程任务与推理性价比。", "effect": "适合长链路代码与 Agent 任务，但 1.1T 体量需要多卡服务器集群，普通个人电脑完全无法本地部署，且采用亚马逊自定义开放权重协议。", "use_for": "你的 16GB 笔记本跑不动本地版，不用折腾下载；关注后续云端 API 平台上线后是否能作为低价编程模型备选即可。", "author": "ClementDelangue", "url": "https://x.com/ClementDelangue/status/2127834493067333995", "likes": 1165, "reposts": 153, "primary_url": "https://huggingface.co/Amazon-FMR/Ergo", "primary_label": "打开 HuggingFace", "extra_links": [], "stars": null, "hf_likes": 618, "hf_downloads": 41, "license": null, "pushed_at": "", "due_at": "12-03 04:17", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127448824130273617", "tier": "cooling", "category": "A", "title": "elie222/rakazo", "desc_zh": "开源项目 Rakazo Exact，基于 Expo Rust 框架重构的跨端 Grok Bot，贴文称空载内存由 526 MB 降至 120 MB。", "what": "开源自托管 AI 助手客户端（Grok Bot 替代方案），提供带长期记忆、定时任务和沙盒环境的持久化 AI 助手。", "highlights": "可自由接入自己的模型，刚基于 Expo Rust 框架重写替代 Electron，空闲内存由 526 MB 降至 120 MB，一套代码覆盖桌面/Web/手机端。", "effect": "后台常驻资源占用更低，支持跨端连接同一个带记忆的本地/自托管助手（仍需自行配置模型 API Key）。", "use_for": "你的笔记本内存为 16GB，多开工具容易吃紧；若后续需要轻量级后台常驻 AI 客户端可作备选参考。", "author": "elie2222", "url": "https://x.com/elie2222/status/2127448824130273617", "likes": 522, "reposts": 54, "primary_url": "https://github.com/elie222/rakazo", "primary_label": "打开 GitHub", "extra_links": [], "stars": 10675, "hf_likes": null, "hf_downloads": null, "license": "Apache-2.0", "pushed_at": "2026-12-01", "due_at": "12-03 04:17", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127733395711279527", "tier": "cooling", "category": "A", "title": "xiaomingx/ai-money-maker-handbook", "desc_zh": "GitHub 开源仓库 XiaomingX/ai-money-maker-handbook，收录 AI 短视频、漫画、独立开发与 SaaS 等副业变现案例索引。", "what": "社区持续投稿整理的中文「AI 兼职赚钱方案博物馆」，按赛道索引 AI 副业公开文章、工具与案例。", "highlights": "覆盖 AI 短视频、小说漫画、自媒体、独立开发、SaaS、接单等方向，并归纳了做流量、卖铲子、低成本试错等框架。", "effect": "本质是文档合集而非自动化软件，能快速扫盲各赛道玩法，但公开案例同质化高，直接照搬很难直接出单。", "use_for": "你正在推进短篇小说和数字产品变现，可当灵感与避坑字典快速翻阅，挑和自己已有积累匹配的思路即可。", "author": "grgerwcwetwet", "url": "https://x.com/grgerwcwetwet/status/2127733395711279527", "likes": 70, "reposts": 16, "primary_url": "https://github.com/xiaomingx/ai-money-maker-handbook", "primary_label": "打开 GitHub", "extra_links": [], "stars": 8475, "hf_likes": null, "hf_downloads": null, "license": "Apache-2.0", "pushed_at": "2026-12-01", "due_at": "12-03 04:17", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127760284487921772", "tier": "cooling", "category": "A", "title": "scenario-labs/skills", "desc_zh": "Scenario 开源游戏开发技能集 GameDev OS，提供超过 170 个面向编程 Agent 的概念美术、精灵表和 3D 技能。", "what": "Scenario 开源的 170+ 个游戏与视觉内容创作 Agent Skills 集合（GameDev OS）。", "highlights": "通过 Scenario MCP 帮编程 Agent 自动选模型、花钱前先估价、保持角色和画风一致，并可联动 Blender、Maya、ZBrush、Unreal 和 Unity。", "effect": "能把概念图、精灵表、3D、音频生成串进 Agent 流程；前提是依赖 Scenario 平台服务与 API 额度，并非纯本地零成本生成。", "use_for": "若不打算做游戏美术或 3D 资产开发可直接跳过；若以后尝试做 AI 小游戏素材可回头查阅。", "author": "elvar_official", "url": "https://x.com/elvar_official/status/2127760284487921772", "likes": 342, "reposts": 41, "primary_url": "https://github.com/scenario-labs/skills", "primary_label": "打开 GitHub", "extra_links": [], "stars": 4502, "hf_likes": null, "hf_downloads": null, "license": "MIT", "pushed_at": "2026-11-30", "due_at": "12-03 18:34", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127508040735957029", "tier": "cooling", "category": "A", "title": "alchaincyf/huashu-motion", "desc_zh": "汇总 16 个用于视频动效与动画生成的 GitHub 仓库，包含生成带配乐发布视频的 huashu-motion。", "what": "让编程 Agent 自动制作产品发布宣传片的开源 Skill，一条 npx skills add alchaincyf/huashu-motion 即可安装。", "highlights": "自动读取产品信息并给 3 个创意方向，不仅生成动画画面还会自己写谱配乐，并在浏览器里打开编辑器支持“点哪一帧改哪一帧”。", "effect": "不用学剪映或 AE 就能快速产出 30 秒左右的动态产品介绍片；实际成片质感取决于产品素材与几轮微调。", "use_for": "你桌面正在准备上架的 Codex+DeepSeek 数字产品做宣传页或小红书/B站展示视频时，可以直接拿它出片引流。", "author": "flxrnc", "url": "https://x.com/flxrnc/status/2127508040735957029", "likes": 657, "reposts": 89, "primary_url": "https://github.com/alchaincyf/huashu-motion", "primary_label": "打开 GitHub", "extra_links": [], "stars": 3384, "hf_likes": null, "hf_downloads": null, "license": "MIT", "pushed_at": "2026-11-23", "due_at": "12-03 04:17", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127451414196531219", "tier": "cooling", "category": "A", "title": "scenario-labs/blender-plugin", "desc_zh": "开源 Blender 插件 scenario-plugin，将编程 Agent 拆分为概念设计、3D 建模、角色动画和材质等角色执行 3D 流程。", "what": "面向 Blender 5.0+ 的开源插件，在视口内直接集成 AI 生图、视频、3D、PBR 材质与本地 MCP Server。", "highlights": "支持以当前场景截图或选中网格作输入、用文字快速生成灰盒布局（Blockout），并允许外部编程 Agent 通过 MCP 接管建模和材质角色。", "effect": "显著降低 3D 场景起稿和贴图迭代门槛，但标明为实验性插件、要求 Blender 5.0+ 且底层依赖 Scenario 接口费用。", "use_for": "与你当前主力方向（小说/数字产品/日常编程）交集小，不做 3D 建模可直接跳过。", "author": "monokern", "url": "https://x.com/monokern/status/2127451414196531219", "likes": 2585, "reposts": 282, "primary_url": "https://github.com/scenario-labs/blender-plugin", "primary_label": "打开 GitHub", "extra_links": [], "stars": 1628, "hf_likes": null, "hf_downloads": null, "license": "GPL-3.0", "pushed_at": "2026-11-27", "due_at": "12-03 18:34", "pass_precheck": true, "hints": [], "risks": [], "fails": []}, {"id": "2127495114603843732", "tier": "cooling", "category": "A", "title": "yunfanye/openhouse-3d", "desc_zh": "汇总 17 个可接入 Claude Code 的建筑与空间设计开源仓库，包含照片转 3D 漫游视频的 OpenHouse 3D。", "what": "根据房产实拍照片自动重建 3D 房屋模型并渲染漫游对比视频的开源流程（基于无头 Blender）。", "highlights": "把相机反求、程序化建模、虚拟软装和 Cycles 渲染串成自动化流水线，可输出原图与 3D 漫游上下对比视频。", "effect": "聚焦房产展示细分场景，目前仅 135 Stars 且 9 月后未更新，工程成熟度与通用性有限。", "use_for": "高度垂直于房产行业，和你当前学习与变现方向无关，直接跳过即可。", "author": "HoodieFade_", "url": "https://x.com/HoodieFade_/status/2127495114603843732", "likes": 856, "reposts": 94, "primary_url": "https://github.com/yunfanye/openhouse-3d", "primary_label": "打开 GitHub", "extra_links": [], "stars": 135, "hf_likes": null, "hf_downloads": null, "license": "MIT", "pushed_at": "2026-09-26", "due_at": "12-03 04:17", "pass_precheck": false, "hints": ["★135<200", "超30天无push"], "risks": [], "fails": []}, {"id": "2127962561555415316", "tier": "cooling", "category": "B", "title": "timo8848/gesture-christmas_tree-3d_with_photo", "desc_zh": "列出利用开源 3D 圣诞树项目（Timo8848/gesture-christmas-tree 等）进行四步定制与 4.9-69.9 元分档定价的变现思路（自测流水，含未核实收益估算）。", "what": "搬运开源项目 gesture-christmas_tree-3d_with_photo（纯前端 Three.js + MediaPipe 手势控制挂照片的 3D 圣诞树），提出圣诞前在小红书分档（4.9–69.9 元）卖定制服务的思路。", "highlights": "核验原仓库确为 MIT 开源、无构建步骤、打开网页就能通过摄像头手势互动并挂用户合照，技术启动成本极低。", "effect": "帖子仅用“39.9 元 × 10 单/天 × 30 天”做理论乘法，无本人出单实测；小红书同类商品已开始内卷，纯卖代码没壁垒，卖点在于帮非技术用户定制照片和托管链接。", "use_for": "可作为「节日轻定制服务」的选品参考，但别轻信“月入过万”估算，若要做需先核算引流与人工客服时间成本。", "author": "RachidSettas", "url": "https://x.com/RachidSettas/status/2127962561555415316", "likes": 273, "reposts": 21, "primary_url": "https://github.com/timo8848/gesture-christmas_tree-3d_with_photo", "primary_label": "打开 GitHub", "extra_links": [{"label": "wangxj26/starlit-christmas-tree", "url": "https://github.com/wangxj26/starlit-christmas-tree"}], "stars": 67, "hf_likes": null, "hf_downloads": null, "license": "MIT", "pushed_at": "2026-09-15", "due_at": "12-03 18:34", "pass_precheck": false, "hints": ["缺成本/实测", "缺第三方复现", "含未核实收益估算词"], "risks": [], "fails": []}, {"id": "2127833882036961399", "tier": "cooling", "category": "B", "title": "记录以 413.94 元开通土区 Google AI…", "desc_zh": "记录以 413.94 元开通土区 Google AI Ultra 20x、风控解封以及使用 400 美元云赠金与 2500 CU 算力的操作流程（回复提示存在封号风险，无独立复现确认）。", "what": "分享以 413.94 元跨区开通土耳其区 Google AI Ultra 20x 的流程，并核算如何用赠送的 400 美元云赠金与算力回本。", "highlights": "账单与步骤拆解较细，附带了 Surge 规则模块链接，并给出了苹果风控解封处理方式。", "effect": "价格比美区原价低很多，但评论区已反馈土区通道白天出现过封禁，存在较高 Google 账号收回或封号风险，且无第三方成功复现确认。", "use_for": "你日常深度依赖 Antigravity/Google 生态，切勿拿主力号尝试这类灰产跨区漏洞，以免因小失大。", "author": "liangzhu_AI", "url": "https://x.com/liangzhu_AI/status/2127833882036961399", "likes": 424, "reposts": 35, "primary_url": "https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/main/g1-acq-v8.sgmodule", "primary_label": "打开资源", "extra_links": [{"label": "相关资源", "url": "https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/v9.7.0/g1-acq-v8.sgmodule"}], "stars": null, "hf_likes": null, "hf_downloads": null, "license": null, "pushed_at": "", "due_at": "12-03 18:34", "pass_precheck": false, "hints": ["缺第三方复现"], "risks": [], "fails": []}, {"id": "2127485935637905455", "tier": "cooling", "category": "B", "title": "提出用 6 个 Grok 机器人以 30 美元成本承…", "desc_zh": "提出用 6 个 Grok 机器人以 30 美元成本承担社媒选题、撰稿与排期，未给出具体部署步骤链接或第三方实测验证。", "what": "声称用 30 美元配置 6 个 Grok 机器人，自动完成热点追踪、写稿、配图与定时发布，替代月薪 5500 美元的社媒运营。", "highlights": "提出了「多 Agent 分工 + 人工早起审批」的轻运营工作流概念。", "effect": "帖文未附具体仓库、配置步骤或真实账号增长数据，回复中也无他人跑通记录，目前只停留在流量号概念宣传层面。", "use_for": "缺乏可落地的配置与成本细节，现阶段没有照做价值，可直接跳过。", "author": "coolerwave", "url": "https://x.com/coolerwave/status/2127485935637905455", "likes": 308, "reposts": 28, "primary_url": "", "primary_label": "", "extra_links": [], "stars": null, "hf_likes": null, "hf_downloads": null, "license": null, "pushed_at": "", "due_at": "12-03 04:17", "pass_precheck": false, "hints": ["作者粉丝未知<1000", "账号年龄未知天<180", "缺步骤/实测", "缺第三方复现"], "risks": [], "fails": []}, {"id": "2127923199442567185", "tier": "cooling", "category": "B", "title": "拆解小红书 0.98 元“骨相皮相打分网页”案例（单…", "desc_zh": "拆解小红书 0.98 元“骨相皮相打分网页”案例（单次视觉模型成本几分钱），并在回复串给出 AI 生成页面、卡密防刷与部署步骤（无作者自测收益或第三方复现）。", "what": "拆解小红书售价 0.98 元、单店售出 9.2 万单的“AI 颜值/骨相打分网页”模式，并在回复里给出 4 步搭建与卡密防白嫖方案。", "highlights": "单次调用视觉大模型成本仅几分钱，关键设计是用“批量预生成兑换码/限次卡密”防止免费白嫖接口额度，架构简单到 AI 一晚可写完。", "effect": "9.2 万单为他人店铺存量数据，发帖人自己未实测出单；低价测评类工具的核心难点不在开发而在小红书起号流量与防同质化。", "use_for": "其中的「低成本网页小工具 + 卡密限次防刷接口」模式很实用，你做轻工具变现或数字产品附赠体验页时可直接借鉴这套防刷思路。", "author": "Tanghulu188", "url": "https://x.com/Tanghulu188/status/2127923199442567185", "likes": 54, "reposts": 8, "primary_url": "", "primary_label": "", "extra_links": [], "stars": null, "hf_likes": null, "hf_downloads": null, "license": null, "pushed_at": "", "due_at": "12-03 18:34", "pass_precheck": false, "hints": ["缺实测", "缺第三方复现"], "risks": [], "fails": []}, {"id": "2127647731766501477", "tier": "cooling", "category": "B", "title": "披露 AI 短剧单部成本约 9000 元及回本测算（…", "desc_zh": "披露 AI 短剧单部成本约 9000 元及回本测算（帖主按万次 15 元算需 607 万播放；评论区从业者指出当前万次收益仅 1–5 元，投流成本下极难回本）。", "what": "复盘一部 AI 短剧约 9000 元的制作成本与回本门槛测算，评论区补充了一线从业者的真实收益反馈。", "highlights": "给出了具体成本与播放量换算，并由评论区从业者点破现实：当前平台万次播放收益已跌至 1–5 元（远低于帖主假设的 15 元），叠加投流成本极难回本。", "effect": "不是赚钱教程，而是含金量较高的行业劝退/避坑数据。", "use_for": "直接帮你省掉去试水重成本 AI 短剧的冤枉钱，把精力继续聚焦在低成本的短篇小说流水线和数字产品上架上更合理。", "author": "cybershanzhi", "url": "https://x.com/cybershanzhi/status/2127647731766501477", "likes": 53, "reposts": 7, "primary_url": "", "primary_label": "", "extra_links": [], "stars": null, "hf_likes": null, "hf_downloads": null, "license": null, "pushed_at": "", "due_at": "12-03 04:17", "pass_precheck": false, "hints": ["作者粉丝16<1000", "缺步骤"], "risks": [], "fails": []}]}}</script>
+<script>
+(function() {
+  const rawEl = document.getElementById("archive-data");
+  const ARCHIVE = JSON.parse(rawEl.textContent || "{}");
+  const DATES = Object.keys(ARCHIVE).sort().reverse();
+
+  const STORE_FAV = "x_intel_fav_v1";
+  const STORE_READ = "x_intel_read_v1";
+  const STORE_THEME = "x_intel_theme_v1";
+  const STORE_SYNCED = "x_intel_synced_once_v1";
+
+  const loadSet = (k) => {
+    try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); }
+    catch { return new Set(); }
+  };
+  const saveSet = (k, s) => {
+    try { localStorage.setItem(k, JSON.stringify([...s])); } catch {}
+  };
+
+  let favs = loadSet(STORE_FAV);
+  let reads = loadSet(STORE_READ);
+  let syncMode = false;
+
+  const pushRemoteState = () => {
+    if (!syncMode) return;
+    fetch("/api/state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ favs: [...favs], reads: [...reads] })
+    }).catch(() => {});
+  };
+
+  const initSync = () => {
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    fetch("/api/state", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((remote) => {
+        if (!remote || !Array.isArray(remote.favs) || !Array.isArray(remote.reads)) return;
+        syncMode = true;
+        const rFavs = new Set(remote.favs.map(String));
+        const rReads = new Set(remote.reads.map(String));
+        let syncedOnce = false;
+        try { syncedOnce = localStorage.getItem(STORE_SYNCED) === "1"; } catch {}
+        if (!syncedOnce && rFavs.size === 0 && rReads.size === 0 && (favs.size > 0 || reads.size > 0)) {
+          pushRemoteState();
+        } else {
+          favs = rFavs;
+          reads = rReads;
+          saveSet(STORE_FAV, favs);
+          saveSet(STORE_READ, reads);
+        }
+        try { localStorage.setItem(STORE_SYNCED, "1"); } catch {}
+        render();
+      })
+      .catch(() => {});
+  };
+  let state = {
+    date: DATES[0] || "",
+    tab: "all",
+    q: "",
+    sort: "default",
+    onlyPass: false
+  };
+
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  const safeUrl = (u) => /^https?:\/\//i.test(String(u || "")) ? String(u) : "#";
+
+  const fmtNum = (n) => {
+    if (n == null) return "";
+    return Number(n).toLocaleString("en-US");
+  };
+
+  let toastTimer = null;
+  const showToast = (msg) => {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  };
+
+  const applyTheme = (t) => {
+    document.documentElement.setAttribute("data-theme", t);
+    document.getElementById("themeBtn").textContent = t === "dark" ? "切换浅色" : "切换深色";
+    try { localStorage.setItem(STORE_THEME, t); } catch {}
+  };
+
+  const initTheme = () => {
+    let saved = "light";
+    try { saved = localStorage.getItem(STORE_THEME) || "light"; } catch {}
+    applyTheme(saved);
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+  };
+
+  const initDates = () => {
+    const sel = document.getElementById("dateSelect");
+    if (!DATES.length) {
+      sel.innerHTML = '<option value="">暂无数据</option>';
+      return;
+    }
+    sel.innerHTML = DATES.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+    sel.value = state.date;
+    sel.addEventListener("change", () => {
+      state.date = sel.value;
+      render();
+    });
+  };
+
+  const TABS = [
+    ["all", "全部"],
+    ["main", "主推荐"],
+    ["trend", "趋势线索"],
+    ["A", "开源工具"],
+    ["B", "副业实操"],
+    ["obs", "观察池"],
+    ["risk", "高危"],
+    ["fav", "已收藏"],
+    ["unread", "未读"]
+  ];
+
+  const renderKPIs = (snap) => {
+    const items = snap.items || [];
+    const cnt = {
+      main: items.filter((x) => x.tier === "main").length,
+      trend: (snap.trends || []).length,
+      A: items.filter((x) => x.category === "A").length,
+      B: items.filter((x) => x.category === "B").length,
+      obs: items.filter((x) => x.tier === "obs").length,
+      risk: items.filter((x) => x.tier === "risk").length,
+      fav: items.filter((x) => favs.has(x.id)).length
+    };
+    const defs = [
+      ["main", "主推荐", cnt.main],
+      ["trend", "趋势线索", cnt.trend],
+      ["A", "开源工具", cnt.A],
+      ["B", "副业实操", cnt.B],
+      ["obs", "观察池", cnt.obs],
+      ["risk", "高危避雷", cnt.risk],
+      ["fav", "已收藏", cnt.fav]
+    ];
+    const grid = document.getElementById("kpiGrid");
+    grid.innerHTML = defs.map(([k, lbl, val]) => `
+      <div class="kpi ${state.tab === k ? "active" : ""}" data-tab="${k}" tabindex="0" role="button">
+        <span class="kpi-label">${esc(lbl)}</span>
+        <span class="kpi-val">${val}</span>
+      </div>
+    `).join("");
+    grid.querySelectorAll(".kpi").forEach((el) => {
+      const toggle = () => {
+        state.tab = state.tab === el.dataset.tab ? "all" : el.dataset.tab;
+        render();
+      };
+      el.addEventListener("click", toggle);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  };
+
+  const renderTabs = () => {
+    const bar = document.getElementById("tabsBar");
+    bar.innerHTML = TABS.map(([k, lbl]) =>
+      `<button type="button" class="tab ${state.tab === k ? "active" : ""}" data-tab="${k}" role="tab" aria-selected="${state.tab === k}">${esc(lbl)}</button>`
+    ).join("");
+    bar.querySelectorAll(".tab").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.tab = el.dataset.tab;
+        render();
+      });
+    });
+  };
+
+  const renderTrends = (snap) => {
+    const el = document.getElementById("trendsSection");
+    if (state.tab !== "all" && state.tab !== "trend") {
+      el.innerHTML = "";
+      return;
+    }
+    const q = state.q.trim().toLowerCase();
+    const list = (snap.trends || []).filter((t) => {
+      if (!q) return true;
+      return (t.topic || "").toLowerCase().includes(q) || (t.desc_zh || "").toLowerCase().includes(q)
+        || (t.sources || []).some((s) => (s.author || "").toLowerCase().includes(q));
+    });
+    if (!list.length) {
+      el.innerHTML = state.tab === "trend" ? '<div class="empty">当前筛选下暂无趋势线索。</div>' : "";
+      return;
+    }
+    el.innerHTML = `
+      <div class="section-head">
+        <h2>趋势线索（${list.length} 组）</h2>
+        <span class="section-sub">至少 2 位独立作者提及，仅作行业动态线索</span>
+      </div>
+      <div class="trends-grid">
+        ${list.map((t) => `
+          <article class="trend-col">
+            <div class="trend-topic">${esc(t.topic)}</div>
+            <div class="trend-desc">${esc(t.desc_zh)}</div>
+            <div class="trend-sources">
+              ${(t.sources || []).map((s) => `
+                <span>
+                  <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">@${esc(s.author)}</a>${s.likes ? `<span class="trend-src-num">(${fmtNum(s.likes)})</span>` : ""}
+                </span>
+              `).join("")}
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  };
+
+  const statusText = (it) => {
+    if (it.tier === "main") return '<span class="status-txt status-main">主推荐</span>';
+    if (it.tier === "obs") return '<span class="status-txt status-obs">观察池</span>';
+    if (it.tier === "risk") return '<span class="status-txt status-risk">高危避雷</span>';
+    return it.pass_precheck
+      ? '<span class="status-txt status-pass">冷却中 / 初筛达标</span>'
+      : '<span class="status-txt status-hint">冷却中 / 有提示</span>';
+  };
+
+  const renderCards = (snap) => {
+    const el = document.getElementById("cardsSection");
+    if (state.tab === "trend") {
+      el.innerHTML = "";
+      return;
+    }
+    const q = state.q.trim().toLowerCase();
+    let list = (snap.items || []).filter((it) => {
+      if (state.tab === "main" && it.tier !== "main") return false;
+      if (state.tab === "A" && it.category !== "A") return false;
+      if (state.tab === "B" && it.category !== "B") return false;
+      if (state.tab === "obs" && it.tier !== "obs") return false;
+      if (state.tab === "risk" && it.tier !== "risk") return false;
+      if (state.tab === "fav" && !favs.has(it.id)) return false;
+      if (state.tab === "unread" && reads.has(it.id)) return false;
+      if (state.onlyPass && !it.pass_precheck) return false;
+      if (q) {
+        const hay = [
+          it.title, it.desc_zh, it.what, it.highlights, it.effect, it.use_for, it.author, it.primary_url,
+          ...(it.extra_links || []).map((x) => x.label)
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const tierRank = { main: 0, cooling: 1, obs: 2, risk: 3 };
+    if (state.sort === "stars") {
+      list = [...list].sort((a, b) => (b.stars ?? -1) - (a.stars ?? -1) || (b.likes || 0) - (a.likes || 0));
+    } else if (state.sort === "likes") {
+      list = [...list].sort((a, b) => (b.likes || 0) - (a.likes || 0));
+    } else if (state.sort === "due") {
+      list = [...list].sort((a, b) => String(a.due_at || "99").localeCompare(String(b.due_at || "99")));
+    } else {
+      list = [...list].sort((a, b) => (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9));
+    }
+
+    if (!list.length) {
+      el.innerHTML = `
+        <div class="section-head"><h2>情报账本（0 条）</h2></div>
+        <div class="empty">当前筛选条件下没有匹配条目，请清空关键词或切换分类。</div>
+      `;
+      return;
+    }
+
+    el.innerHTML = `
+      <div class="section-head">
+        <h2>情报账本（${list.length} 条）</h2>
+        <span class="section-sub">左栏为客观规格与操作，右栏为四维拆解</span>
+      </div>
+      <div class="ledger-list">
+        ${list.map((it, idx) => {
+          const isFav = favs.has(it.id);
+          const isRead = reads.has(it.id);
+          const titleHref = safeUrl(it.primary_url || it.url);
+          const numStr = String(idx + 1).padStart(2, "0");
+
+          const specRows = [];
+          if (it.stars != null) specRows.push(["GitHub 星标", fmtNum(it.stars)]);
+          if (it.hf_likes != null) specRows.push(["HF 点赞 / 下载", `${fmtNum(it.hf_likes)} / ${fmtNum(it.hf_downloads)}`]);
+          if (it.license) specRows.push(["开源协议", it.license]);
+          if (it.pushed_at) specRows.push(["最近更新", it.pushed_at]);
+          specRows.push(["X 互动（赞/转）", `${fmtNum(it.likes)} / ${fmtNum(it.reposts)}`]);
+          if (it.tier === "cooling" && it.due_at) specRows.push(["预计出池", it.due_at]);
+
+          const warnParts = [];
+          if (it.fails && it.fails.length) warnParts.push("未通过：" + it.fails.join("、"));
+          if (it.hints && it.hints.length) warnParts.push("预检：" + it.hints.join("、"));
+          if (it.risks && it.risks.length) warnParts.push("风险：" + it.risks.join("；"));
+          const warnHtml = warnParts.length
+            ? `<div class="note-foot ${it.tier === "risk" ? "is-risk" : ""}">${esc(warnParts.join(" ｜ "))}</div>`
+            : "";
+
+          const extras = (it.extra_links || []).map((ex) =>
+            `<a href="${esc(safeUrl(ex.url))}" target="_blank" rel="noopener noreferrer">${esc(ex.label)}</a>`
+          ).join(" ");
+
+          const hasDims = it.what || it.highlights || it.effect || it.use_for;
+          const bodyHtml = hasDims
+            ? `<div class="dim-grid">
+                ${it.what ? `<div class="dim-key">做什么</div><div class="dim-val">${esc(it.what)}</div>` : ""}
+                ${it.highlights ? `<div class="dim-key">厉害在哪</div><div class="dim-val">${esc(it.highlights)}</div>` : ""}
+                ${it.effect ? `<div class="dim-key">实际效果</div><div class="dim-val">${esc(it.effect)}</div>` : ""}
+              </div>
+              ${it.use_for ? `<div class="dim-use"><div class="dim-use-key">对你的用处</div><div class="dim-val">${esc(it.use_for)}</div></div>` : ""}`
+            : `<div class="entry-desc">${esc(it.desc_zh)}</div>`;
+
+          return `
+            <article class="ledger-row ${isRead ? "is-read" : ""}" data-id="${esc(it.id)}">
+              <aside class="spec-col">
+                <div class="spec-top">
+                  <span class="row-idx">${numStr}</span>
+                  <span class="row-kind">${it.category === "A" ? "开源工具" : "副业实操"}</span>
+                  ${statusText(it)}
+                </div>
+                <table class="spec-table">
+                  <tbody>
+                    ${specRows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+                  </tbody>
+                </table>
+                <div class="spec-actions">
+                  <button type="button" class="mini-btn ${isRead ? "read-on" : ""}" data-act="read" data-id="${esc(it.id)}">${isRead ? "已看" : "标已看"}</button>
+                  <button type="button" class="mini-btn" data-act="block" data-author="${esc(it.author)}">屏蔽此号</button>
+                </div>
+              </aside>
+              <div class="body-col">
+                <div class="entry-head">
+                  <h3 class="entry-title"><a href="${esc(titleHref)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a></h3>
+                  <div class="entry-actions">
+                    <button type="button" class="btn-fav ${isFav ? "fav-on" : ""}" data-act="fav" data-id="${esc(it.id)}">${isFav ? "已收藏" : "收藏"}</button>
+                    ${it.primary_url ? `<a class="btn-primary" href="${esc(safeUrl(it.primary_url))}" target="_blank" rel="noopener noreferrer">${esc(it.primary_label)}</a>` : ""}
+                    <a class="btn-secondary" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">@${esc(it.author)} 原帖</a>
+                  </div>
+                </div>
+                ${bodyHtml}
+                ${extras ? `<div class="extra-row"><span>附带仓库</span>${extras}</div>` : ""}
+                ${warnHtml}
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    el.querySelectorAll("[data-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.act;
+        if (act === "fav") {
+          const id = btn.dataset.id;
+          if (favs.has(id)) favs.delete(id); else favs.add(id);
+          saveSet(STORE_FAV, favs);
+          pushRemoteState();
+          render();
+        } else if (act === "read") {
+          const id = btn.dataset.id;
+          if (reads.has(id)) reads.delete(id); else reads.add(id);
+          saveSet(STORE_READ, reads);
+          pushRemoteState();
+          render();
+        } else if (act === "block") {
+          const cmd = "简报反馈：无用 @" + btn.dataset.author;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(
+              () => showToast("已复制「" + cmd + "」，发给 AI 或写入 feedback.md 即可屏蔽"),
+              () => showToast("反馈指令：" + cmd)
+            );
+          } else {
+            showToast("反馈指令：" + cmd);
+          }
+        }
+      });
+    });
+  };
+
+  const render = () => {
+    const snap = ARCHIVE[state.date] || { date: state.date, updated_at: "-", trends: [], items: [] };
+    document.getElementById("metaNote").textContent = `期号 ${snap.date || "-"} / 更新于 ${snap.updated_at || "-"}${syncMode ? " / 局域网同步" : ""}`;
+    renderKPIs(snap);
+    renderTabs();
+    renderTrends(snap);
+    renderCards(snap);
+  };
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    state.q = e.target.value;
+    render();
+  });
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    render();
+  });
+  document.getElementById("onlyPass").addEventListener("change", (e) => {
+    state.onlyPass = e.target.checked;
+    render();
+  });
+
+  initTheme();
+  initDates();
+  render();
+  initSync();
+})();
+</script>
+</body>
+</html>
